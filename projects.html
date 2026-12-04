@@ -349,12 +349,12 @@
           <p class="pd-meta">Academic project (PFA) carried out at DXC Technology, Rabat, 2025 to 2026. Active.</p>
         </header>
         <div class="pd-body">
-          <p class="sum">Three segmented networks behind pfSense: Kali attacks OWASP Juice Shop through an Nginx WAF with ModSecurity v3 and the OWASP CRS, while Suricata 8 and Zeek watch the same traffic. Universal Forwarders ship the logs to Splunk, which correlates WAF and IDS events into one incident alert, mapped to MITRE ATT&amp;CK on a Dashboard Studio dashboard. When an alert fires, n8n sends it to an AI agent (Claude API) and adds its short description and suggested action to the dashboard; it is advisory only, the analyst decides. n8n also proposes new rows for the ATT&amp;CK mapping, which I approve one by one, and regenerates the Navigator layer.</p>
+          <p class="sum">Three segmented networks behind pfSense: Kali attacks OWASP Juice Shop through an Nginx WAF with ModSecurity v3 and the OWASP CRS, while Suricata 8 and Zeek watch the same traffic. Universal Forwarders ship the logs to Splunk, which correlates WAF and IDS events into one incident alert, mapped to MITRE ATT&amp;CK on a Dashboard Studio dashboard. When an alert fires, n8n sends it to an AI agent (Google Gemini) and adds its short description and suggested action to the dashboard; it is advisory only, the analyst decides. n8n also proposes new rows for the ATT&amp;CK mapping, which I approve one by one, and regenerates the Navigator layer.</p>
           <figure class="dg" id="soc-dg">
             <div class="dg-frame">
           <svg class="dg-wide" viewBox="0 40 1000 726" role="group" aria-labelledby="socw-t socw-d">
             <title id="socw-t">Intelligent SOC lab architecture</title>
-            <desc id="socw-d">Kali Linux on NET2 (192.168.40.0/24) attacks through the pfSense firewall into the WAF VM, where Nginx with ModSecurity v3 and the OWASP Core Rule Set filters web traffic and Suricata 8 with ET Open rules and Zeek watch it. Clean requests reach OWASP Juice Shop on NET1 (192.168.20.0/24). Splunk Universal Forwarders ship the WAF, IDS and Zeek logs to Splunk Enterprise on NET3 (192.168.30.0/24), which raises correlated WAF and IDS alerts mapped to MITRE ATT&CK on a Dashboard Studio dashboard read by the SOC analyst. Each alert also goes to an n8n workflow, which sends it to an AI agent (Claude API) and adds its short description and suggested action to the dashboard; the AI is advisory only and the analyst decides. n8n also regenerates the ATT&CK Navigator layer from mapping rows that are approved one by one.</desc>
+            <desc id="socw-d">Kali Linux on NET2 (192.168.40.0/24) attacks through the pfSense firewall into the WAF VM, where Nginx with ModSecurity v3 and the OWASP Core Rule Set filters web traffic and Suricata 8 with ET Open rules and Zeek watch it. Clean requests reach OWASP Juice Shop on NET1 (192.168.20.0/24). Splunk Universal Forwarders ship the WAF, IDS and Zeek logs to Splunk Enterprise on NET3 (192.168.30.0/24), which raises correlated WAF and IDS alerts mapped to MITRE ATT&CK on a Dashboard Studio dashboard read by the SOC analyst. Each alert also goes to an n8n workflow, which sends it to an AI agent (Google Gemini) and adds its short description and suggested action to the dashboard; the AI is advisory only and the analyst decides. n8n also regenerates the ATT&CK Navigator layer from mapping rows that are approved one by one.</desc>
             <g class="paper-ink">
       <g class="z z-attack" style="--i:0"><rect class="wash" x="6" y="62" width="218" height="186" rx="16"/>
         <g class="ztag"><rect x="16" y="72" width="212.6" height="22" rx="4"/><text x="24" y="87.5">NET2 attacker, 192.168.40.0/24</text></g></g>
@@ -404,10 +404,10 @@
       <g class="et et-log" style="--i:7"><rect x="360.6" y="437.0" width="44.7" height="22" rx="4"/><text x="383.0" y="453.0" text-anchor="middle">alert</text></g>
       <path class="e e-log e-draw" style="--i:7" pathLength="1" d="M352 540 H414" marker-end="url(#ar-log)"/>
       <g class="et et-log" style="--i:7"><rect x="352.1" y="551.5" width="61.8" height="37" rx="4"/><text x="383.0" y="567.5" text-anchor="middle">summary</text><text x="383.0" y="582.5" text-anchor="middle">+ action</text></g>
-      <g class="n n-auto" style="--i:8" tabindex="0" role="img" aria-label="AI agent (Claude API). The AI agent (Claude API) returns a short description of the alert and a suggested action." data-tip="The AI agent (Claude API) returns a short description of the alert and a suggested action.">
+      <g class="n n-auto" style="--i:8" tabindex="0" role="img" aria-label="AI agent (Google Gemini). The AI agent (Google Gemini) returns a short description of the alert and a suggested action." data-tip="The AI agent (Google Gemini) returns a short description of the alert and a suggested action.">
         <rect x="20" y="640" width="330" height="104" rx="10"/>
         <use href="#dgi-scroll" x="30" y="670" width="44" height="44"/>
-        <text class="nt" x="84" y="667">AI agent (Claude API)</text><text class="ns" x="84" y="687">short description +</text><text class="ns" x="84" y="704">suggested action, advisory</text></g>
+        <text class="nt" x="84" y="667">AI agent (Google Gemini)</text><text class="ns" x="84" y="687">short description +</text><text class="ns" x="84" y="704">suggested action, advisory</text></g>
       <path class="e e-log e-draw" style="--i:8" pathLength="1" d="M120 574 V638" marker-end="url(#ar-log)"/>
       <g class="et et-log" style="--i:8"><rect x="97.6" y="595.0" width="44.7" height="22" rx="4"/><text x="120.0" y="611.0" text-anchor="middle">alert</text></g>
       <path class="e e-log e-draw" style="--i:8" pathLength="1" d="M250 638 V574" marker-end="url(#ar-log)"/>
@@ -421,7 +421,7 @@
           </svg>
           <svg class="dg-tall" viewBox="0 0 380 1590" role="group" aria-labelledby="soct-t soct-d">
             <title id="soct-t">Intelligent SOC lab architecture</title>
-            <desc id="soct-d">Kali Linux on NET2 (192.168.40.0/24) attacks through the pfSense firewall into the WAF VM, where Nginx with ModSecurity v3 and the OWASP Core Rule Set filters web traffic and Suricata 8 with ET Open rules and Zeek watch it. Clean requests reach OWASP Juice Shop on NET1 (192.168.20.0/24). Splunk Universal Forwarders ship the WAF, IDS and Zeek logs to Splunk Enterprise on NET3 (192.168.30.0/24), which raises correlated WAF and IDS alerts mapped to MITRE ATT&CK on a Dashboard Studio dashboard read by the SOC analyst. Each alert also goes to an n8n workflow, which sends it to an AI agent (Claude API) and adds its short description and suggested action to the dashboard; the AI is advisory only and the analyst decides. n8n also regenerates the ATT&CK Navigator layer from mapping rows that are approved one by one.</desc>
+            <desc id="soct-d">Kali Linux on NET2 (192.168.40.0/24) attacks through the pfSense firewall into the WAF VM, where Nginx with ModSecurity v3 and the OWASP Core Rule Set filters web traffic and Suricata 8 with ET Open rules and Zeek watch it. Clean requests reach OWASP Juice Shop on NET1 (192.168.20.0/24). Splunk Universal Forwarders ship the WAF, IDS and Zeek logs to Splunk Enterprise on NET3 (192.168.30.0/24), which raises correlated WAF and IDS alerts mapped to MITRE ATT&CK on a Dashboard Studio dashboard read by the SOC analyst. Each alert also goes to an n8n workflow, which sends it to an AI agent (Google Gemini) and adds its short description and suggested action to the dashboard; the AI is advisory only and the analyst decides. n8n also regenerates the ATT&CK Navigator layer from mapping rows that are approved one by one.</desc>
             <g class="paper-ink">
       <g class="z z-attack" style="--i:0"><rect class="wash" x="10" y="10" width="360" height="150" rx="16"/>
         <g class="ztag"><rect x="20" y="20" width="212.6" height="22" rx="4"/><text x="28" y="35.5">NET2 attacker, 192.168.40.0/24</text></g></g>
@@ -475,10 +475,10 @@
       <g class="et et-log" style="--i:8"><rect x="47.6" y="1219.0" width="44.7" height="22" rx="4"/><text x="70.0" y="1235.0" text-anchor="middle">alert</text></g>
       <path class="e e-log e-draw" style="--i:8" pathLength="1" d="M160 1262 V1200" marker-end="url(#ar-log)"/>
       <g class="et et-log" style="--i:8"><rect x="128.4" y="1219.0" width="63.2" height="22" rx="4"/><text x="160.0" y="1235.0" text-anchor="middle">response</text></g>
-      <g class="n n-auto" style="--i:8" tabindex="0" role="img" aria-label="AI agent (Claude API). The AI agent (Claude API) returns a short description of the alert and a suggested action." data-tip="The AI agent (Claude API) returns a short description of the alert and a suggested action.">
+      <g class="n n-auto" style="--i:8" tabindex="0" role="img" aria-label="AI agent (Google Gemini). The AI agent (Google Gemini) returns a short description of the alert and a suggested action." data-tip="The AI agent (Google Gemini) returns a short description of the alert and a suggested action.">
         <rect x="10" y="1264" width="348" height="104" rx="10"/>
         <use href="#dgi-scroll" x="20" y="1294" width="44" height="44"/>
-        <text class="nt" x="74" y="1291">AI agent (Claude API)</text><text class="ns" x="74" y="1311">short description +</text><text class="ns" x="74" y="1328">suggested action, advisory</text></g>
+        <text class="nt" x="74" y="1291">AI agent (Google Gemini)</text><text class="ns" x="74" y="1311">short description +</text><text class="ns" x="74" y="1328">suggested action, advisory</text></g>
       <path class="e e-log e-draw" style="--i:9" pathLength="1" d="M216 1166 H371 V1492 H362" marker-end="url(#ar-log)"/>
       <g class="et et-log" style="--i:9"><rect x="255.2" y="1155.0" width="81.6" height="22" rx="4"/><text x="296.0" y="1171.0" text-anchor="middle">regenerates</text></g>
       <g class="n n-auto" style="--i:9" tabindex="0" role="img" aria-label="ATT&CK Navigator. n8n regenerates the ATT&CK Navigator layer from the approved mapping rows." data-tip="n8n regenerates the ATT&CK Navigator layer from the approved mapping rows.">
@@ -494,7 +494,7 @@
             </figcaption>
           </figure>
           <!-- TODO(confirm): MITRE IDs T1190, T1046 -->
-          <ul class="tags" aria-label="Tools"><li class="tag">Splunk Enterprise</li><li class="tag">ModSecurity v3</li><li class="tag">OWASP Core Rule Set</li><li class="tag">Suricata 8</li><li class="tag">Zeek</li><li class="tag">pfSense</li><li class="tag">n8n</li><li class="tag">Claude API</li><li class="tag">MITRE ATT&amp;CK</li><li class="tag mitre">T1190</li><li class="tag mitre">T1046</li></ul>
+          <ul class="tags" aria-label="Tools"><li class="tag">Splunk Enterprise</li><li class="tag">ModSecurity v3</li><li class="tag">OWASP Core Rule Set</li><li class="tag">Suricata 8</li><li class="tag">Zeek</li><li class="tag">pfSense</li><li class="tag">n8n</li><li class="tag">Google Gemini</li><li class="tag">MITRE ATT&amp;CK</li><li class="tag mitre">T1190</li><li class="tag mitre">T1046</li></ul>
           <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/J-Alahiane/intelligent-soc" target="_blank" rel="noopener">View on GitHub<span class="visually-hidden">: Intelligent SOC</span></a>
           </div>
