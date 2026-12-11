@@ -355,14 +355,11 @@ html.motion .ribbon.swing { animation: ribbon-swing 1.7s var(--ease-soft) 380ms 
 
 @media (max-width: 760px) {
   html.js .menu-btn { display: inline-grid; order: 3; margin-left: auto; }
-  .nav-tools {
-    position: fixed; right: var(--s3); bottom: calc(var(--s3) + env(safe-area-inset-bottom, 0px)); z-index: 60;
-    margin: 0; gap: 0; padding: 2px; background: var(--paper); border: 1px solid var(--ink); border-radius: var(--r-ctl);
-    box-shadow: var(--shadow-1);
-  }
+  /* the theme, pause and sound buttons sit in the top bar beside Menu, so they never cover page content */
+  .nav-tools { order: 2; margin: 0 var(--s2) 0 auto; gap: 0; padding: 2px; background: var(--paper); border: 1px solid var(--ink); border-radius: var(--r-ctl); }
+  html.js .menu-btn { margin-left: 0; }
   .nav-tools:not(:has(.tool-btn:not([hidden]))) { display: none; }
   .nav-tools .tool-btn:not([hidden]) ~ .tool-btn:not([hidden]) { border-left: 1px solid var(--line-2); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; }
-  .site-foot .foot-in { padding-bottom: calc(var(--s20) + env(safe-area-inset-bottom, 0px)); }   /* the controls never cover the last line */
   html.js #site-nav {
     position: absolute; left: var(--s3); right: var(--s3); top: calc(100% + var(--s2));
     background: var(--paper); border: 1px solid var(--ink); border-radius: var(--r-card); padding: var(--s2);
@@ -381,7 +378,7 @@ html.motion .ribbon.swing { animation: ribbon-swing 1.7s var(--ease-soft) 380ms 
   .brand-mark { width: 36px; height: 36px; }
   .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (max-width: 380px) { .brand span { display: none; } }   /* the seal alone; the link keeps its name */
+@media (max-width: 430px) { .brand span { display: none; } }   /* the seal alone; the link keeps its name */
 
 /* =========================================================
    Buttons: flat, square-ish, solid fills; hover is a colour shift and a 2px lift
