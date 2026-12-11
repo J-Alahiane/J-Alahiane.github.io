@@ -166,7 +166,7 @@
 <section class="page-head" aria-labelledby="page-h">
   <div class="container">
     <h1 id="page-h">Projects</h1>
-    <p class="lead">Eleven projects across SOC, GRC, network, ICS/OT and cloud security. The first three include a map of how the lab fits together.</p>
+    <p class="lead">Eleven projects across SOC, GRC, network, ICS/OT and cloud security. Five of them include a map of how the pieces fit together.</p>
   </div>
 
   <div class="hills hills-page" aria-hidden="true">
@@ -276,7 +276,7 @@
       </article>
 
       <article class="card" data-domain="soc" style="--dc:var(--d-soc)" aria-labelledby="c-sso-h" data-reveal>
-        <figure class="card-art"><img src="images/project-sso.svg" width="1200" height="751" loading="lazy" alt="Painted illustration of a stone gatehouse with a lantern on a hillside road, where a footpath leaves the main road into the fields, representing unusual behaviour after a valid login"></figure>
+        <figure class="card-art"><img src="images/project-sso.webp" width="1200" height="751" loading="lazy" alt="Painted illustration of a stone gatehouse with a lantern on a hillside road, where a footpath leaves the main road into the fields, representing unusual behaviour after a valid login"></figure>
         <div class="card-body">
           <h3 id="c-sso-h">SSO Anomaly Detection: Unusual Access After a Valid Login</h3>
           <p class="out">Machine learning on identity and application logs, built with three classmates. In progress.</p>
@@ -805,6 +805,117 @@
         </header>
         <div class="pd-body">
           <p class="sum">A single sign-on login can be perfectly valid and still be followed by behaviour that is not normal for that user. The project turns identity-provider events and application logs into one behavioural profile per session, to be scored by an Isolation Forest and an autoencoder.</p>
+          <figure class="dg" id="sso-dg">
+            <div class="dg-frame">
+          <svg class="dg-wide" viewBox="0 30 1000 520" role="group" aria-labelledby="ssow-t ssow-d">
+            <title id="ssow-t">SSO anomaly detection pipeline</title>
+            <desc id="ssow-d">Synthetic identity and application logs for an invented 80-user firm become one row of nine features per session. An Isolation Forest and an autoencoder learn from legitimate sessions only and score each session; an evaluation step sets the threshold from an alert budget on validation data and measures precision, recall and F1; an analyst then reviews the alerts. The data part and the Isolation Forest code are built; the autoencoder, the evaluation and the analyst review are still to build, as is a planned Keycloak lab with two Flask applications.</desc>
+            <g class="paper-ink">
+      <g class="z z-green" style="--i:0"><rect class="wash" x="15" y="70" width="320" height="330" rx="16"/>
+        <g class="ztag"><rect x="25" y="80" width="165.6" height="22" rx="4"/><text x="33" y="95.5">Data: built and tested</text></g></g>
+      <g class="z z-cool" style="--i:1"><rect class="wash" x="370" y="70" width="320" height="330" rx="16"/>
+        <g class="ztag"><rect x="380" y="80" width="77.2" height="22" rx="4"/><text x="388" y="95.5">Detectors</text></g></g>
+      <g class="z z-violet" style="--i:2"><rect class="wash" x="725" y="70" width="260" height="330" rx="16"/>
+        <g class="ztag"><rect x="735" y="80" width="131.6" height="22" rx="4"/><text x="743" y="95.5">Decide and review</text></g></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="Synthetic data. Python generator for an invented consulting firm: 80 users, 8 departments and 191 resources in two applications. It writes identity events, application requests and the work schedule as CSV files, with users pseudonymized and labels kept apart. Built by Jihad Alahiane." data-tip="Python generator for an invented consulting firm: 80 users, 8 departments and 191 resources in two applications. It writes identity events, application requests and the work schedule as CSV files, with users pseudonymized and labels kept apart. Built by Jihad Alahiane.">
+        <rect x="28" y="112" width="294" height="120" rx="10"/>
+        <use href="#dgi-cauldron" x="38" y="150" width="44" height="44"/>
+        <text class="nt" x="92" y="139">Synthetic data</text><text class="ns" x="92" y="159">invented firm, 80 users</text><text class="ns" x="92" y="176">identity events, app requests</text><text class="ns" x="92" y="193">pseudonymized, labels apart</text><text class="ns" x="92" y="210">by Jihad Alahiane</text></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="Session profiles. Each session becomes one row of nine features, then the data is split into training, validation and test sets and scaled. The training set holds legitimate sessions only. Built and tested." data-tip="Each session becomes one row of nine features, then the data is split into training, validation and test sets and scaled. The training set holds legitimate sessions only. Built and tested.">
+        <rect x="28" y="256" width="294" height="120" rx="10"/>
+        <use href="#dgi-scroll" x="38" y="294" width="44" height="44"/>
+        <text class="nt" x="92" y="283">Session profiles</text><text class="ns" x="92" y="303">one row per session</text><text class="ns" x="92" y="320">nine features, split, scaling</text><text class="ns" x="92" y="337">training: legitimate only</text></g>
+      <g class="n n-" style="--i:2" tabindex="0" role="img" aria-label="Isolation Forest. Isolation Forest scoring sessions, by Omaima Alma. The code is merged; its notebook has no saved results yet." data-tip="Isolation Forest scoring sessions, by Omaima Alma. The code is merged; its notebook has no saved results yet.">
+        <rect x="383" y="112" width="294" height="120" rx="10"/>
+        <use href="#dgi-lantern" x="393" y="150" width="44" height="44"/>
+        <text class="nt" x="447" y="139">Isolation Forest</text><text class="ns" x="447" y="159">Omaima Alma</text><text class="ns" x="447" y="176">code merged, no results yet</text><text class="ns" x="447" y="193">login features, then all nine</text></g>
+      <g class="n n-plan" style="--i:2" tabindex="0" role="img" aria-label="Autoencoder. Autoencoder scoring sessions by reconstruction error, assigned to Fatimazohra Gaamoussi. Not built yet." data-tip="Autoencoder scoring sessions by reconstruction error, assigned to Fatimazohra Gaamoussi. Not built yet.">
+        <rect x="383" y="256" width="294" height="120" rx="10"/>
+        <use href="#dgi-lighthouse" x="393" y="294" width="44" height="44"/>
+        <text class="nt" x="447" y="283">Autoencoder</text><text class="ns" x="447" y="303">Fatimazohra Gaamoussi</text><text class="ns" x="447" y="320">9-4-2-4-9 network</text><text class="ns" x="447" y="337">reconstruction error = score</text><text class="ns" x="447" y="354">to build</text></g>
+      <g class="n n-plan" style="--i:3" tabindex="0" role="img" aria-label="Evaluation. Evaluation framework assigned to Mohamed Amine El-Bakkouri: threshold from an alert budget on legitimate validation sessions, then precision, recall, F1 and alerts per 100 legitimate sessions. Not built yet." data-tip="Evaluation framework assigned to Mohamed Amine El-Bakkouri: threshold from an alert budget on legitimate validation sessions, then precision, recall, F1 and alerts per 100 legitimate sessions. Not built yet.">
+        <rect x="738" y="112" width="234" height="120" rx="10"/>
+        <use href="#dgi-board" x="748" y="150" width="44" height="44"/>
+        <text class="nt" x="802" y="139">Evaluation</text><text class="ns" x="802" y="159">M. Amine El-Bakkouri</text><text class="ns" x="802" y="176">alert-budget threshold</text><text class="ns" x="802" y="193">precision, recall, F1</text><text class="ns" x="802" y="210">to build</text></g>
+      <g class="n n-plan" style="--i:3" tabindex="0" role="img" aria-label="Analyst review. The target design ends with an analyst who looks at the alerts and at the features that stand out. Not built yet." data-tip="The target design ends with an analyst who looks at the alerts and at the features that stand out. Not built yet.">
+        <rect x="738" y="256" width="234" height="120" rx="10"/>
+        <use href="#dgi-desk" x="748" y="294" width="44" height="44"/>
+        <text class="nt" x="802" y="283">Analyst review</text><text class="ns" x="802" y="303">alerts and the features</text><text class="ns" x="802" y="320">that stand out</text><text class="ns" x="802" y="337">to build</text></g>
+      <path class="e e-clean e-draw" style="--i:1" pathLength="1" d="M175 232 V254" marker-end="url(#ar-clean)"/>
+      <path class="e e-clean e-draw" style="--i:2" pathLength="1" d="M322 290 H352 V172 H381" marker-end="url(#ar-clean)"/>
+      <path class="e e-plan" style="--i:2" d="M322 330 H381" marker-end="url(#ar-plan)"/>
+      <path class="e e-plan" style="--i:3" d="M677 160 H736" marker-end="url(#ar-plan)"/>
+      <path class="e e-plan" style="--i:3" d="M677 330 H706 V190 H736" marker-end="url(#ar-plan)"/>
+      <path class="e e-plan" style="--i:3" d="M855 232 V254" marker-end="url(#ar-plan)"/>
+      <g class="n n-plan" style="--i:4" tabindex="0" role="img" aria-label="Keycloak lab and two Flask apps. Planned phase 2: a Keycloak identity provider and two Flask applications to produce real login and application logs. Not started." data-tip="Planned phase 2: a Keycloak identity provider and two Flask applications to produce real login and application logs. Not started.">
+        <rect x="28" y="440" width="450" height="90" rx="10"/>
+        <use href="#dgi-gate" x="38" y="463" width="44" height="44"/>
+        <text class="nt" x="92" y="467">Keycloak lab and two Flask apps</text><text class="ns" x="92" y="487">planned phase 2: real login and</text><text class="ns" x="92" y="504">application logs</text></g>
+      <path class="e e-plan" style="--i:4" d="M28 485 H8 V172 H26" marker-end="url(#ar-plan)"/>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="The central question. The central question of the project: how much do application logs add over login logs alone?" data-tip="The central question of the project: how much do application logs add over login logs alone?">
+        <rect x="520" y="440" width="452" height="90" rx="10"/>
+        <use href="#dgi-map" x="530" y="463" width="44" height="44"/>
+        <text class="nt" x="584" y="467">The central question</text><text class="ns" x="584" y="487">How much do application logs add</text><text class="ns" x="584" y="504">over login logs alone?</text></g>
+</g>
+          </svg>
+          <svg class="dg-tall" viewBox="0 0 400 1210" role="group" aria-labelledby="ssot-t ssot-d">
+            <title id="ssot-t">SSO anomaly detection pipeline</title>
+            <desc id="ssot-d">Synthetic identity and application logs for an invented 80-user firm become one row of nine features per session. An Isolation Forest and an autoencoder learn from legitimate sessions only and score each session; an evaluation step sets the threshold from an alert budget on validation data and measures precision, recall and F1; an analyst then reviews the alerts. The data part and the Isolation Forest code are built; the autoencoder, the evaluation and the analyst review are still to build, as is a planned Keycloak lab with two Flask applications.</desc>
+            <g class="paper-ink">
+      <g class="n n-plan" style="--i:4" tabindex="0" role="img" aria-label="Keycloak lab and Flask apps. Planned phase 2: a Keycloak identity provider and two Flask applications to produce real login and application logs. Not started." data-tip="Planned phase 2: a Keycloak identity provider and two Flask applications to produce real login and application logs. Not started.">
+        <rect x="44" y="10" width="312" height="80" rx="10"/>
+        <use href="#dgi-gate" x="54" y="28" width="44" height="44"/>
+        <text class="nt" x="108" y="37">Keycloak lab and Flask apps</text><text class="ns" x="108" y="57">planned phase 2: real logs</text></g>
+      <g class="z z-green" style="--i:0"><rect class="wash" x="10" y="120" width="360" height="300" rx="16"/>
+        <g class="ztag"><rect x="20" y="130" width="165.6" height="22" rx="4"/><text x="28" y="145.5">Data: built and tested</text></g></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="Synthetic data. Python generator for an invented consulting firm: 80 users, 8 departments and 191 resources in two applications. It writes identity events, application requests and the work schedule as CSV files, with users pseudonymized and labels kept apart. Built by Jihad Alahiane." data-tip="Python generator for an invented consulting firm: 80 users, 8 departments and 191 resources in two applications. It writes identity events, application requests and the work schedule as CSV files, with users pseudonymized and labels kept apart. Built by Jihad Alahiane.">
+        <rect x="44" y="154" width="312" height="120" rx="10"/>
+        <use href="#dgi-cauldron" x="54" y="192" width="44" height="44"/>
+        <text class="nt" x="108" y="181">Synthetic data</text><text class="ns" x="108" y="201">invented firm, 80 users</text><text class="ns" x="108" y="218">identity events, app requests</text><text class="ns" x="108" y="235">pseudonymized, labels apart</text><text class="ns" x="108" y="252">by Jihad Alahiane</text></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="Session profiles. Each session becomes one row of nine features, then the data is split into training, validation and test sets and scaled. The training set holds legitimate sessions only. Built and tested." data-tip="Each session becomes one row of nine features, then the data is split into training, validation and test sets and scaled. The training set holds legitimate sessions only. Built and tested.">
+        <rect x="44" y="294" width="312" height="100" rx="10"/>
+        <use href="#dgi-scroll" x="54" y="322" width="44" height="44"/>
+        <text class="nt" x="108" y="321">Session profiles</text><text class="ns" x="108" y="341">one row per session</text><text class="ns" x="108" y="358">nine features, split, scaling</text><text class="ns" x="108" y="375">training: legitimate only</text></g>
+      <path class="e e-plan" style="--i:4" d="M200 90 V152" marker-end="url(#ar-plan)"/>
+      <path class="e e-clean e-draw" style="--i:2" pathLength="1" d="M200 274 V292" marker-end="url(#ar-clean)"/>
+      <g class="z z-cool" style="--i:1"><rect class="wash" x="10" y="450" width="360" height="290" rx="16"/>
+        <g class="ztag"><rect x="20" y="460" width="77.2" height="22" rx="4"/><text x="28" y="475.5">Detectors</text></g></g>
+      <g class="n n-" style="--i:2" tabindex="0" role="img" aria-label="Isolation Forest. Isolation Forest scoring sessions, by Omaima Alma. The code is merged; its notebook has no saved results yet." data-tip="Isolation Forest scoring sessions, by Omaima Alma. The code is merged; its notebook has no saved results yet.">
+        <rect x="44" y="486" width="312" height="100" rx="10"/>
+        <use href="#dgi-lantern" x="54" y="514" width="44" height="44"/>
+        <text class="nt" x="108" y="513">Isolation Forest</text><text class="ns" x="108" y="533">Omaima Alma</text><text class="ns" x="108" y="550">code merged, no results yet</text><text class="ns" x="108" y="567">login features, then all nine</text></g>
+      <g class="n n-plan" style="--i:2" tabindex="0" role="img" aria-label="Autoencoder. Autoencoder scoring sessions by reconstruction error, assigned to Fatimazohra Gaamoussi. Not built yet." data-tip="Autoencoder scoring sessions by reconstruction error, assigned to Fatimazohra Gaamoussi. Not built yet.">
+        <rect x="44" y="610" width="312" height="120" rx="10"/>
+        <use href="#dgi-lighthouse" x="54" y="648" width="44" height="44"/>
+        <text class="nt" x="108" y="637">Autoencoder</text><text class="ns" x="108" y="657">Fatimazohra Gaamoussi</text><text class="ns" x="108" y="674">9-4-2-4-9 network</text><text class="ns" x="108" y="691">reconstruction error = score</text><text class="ns" x="108" y="708">to build</text></g>
+      <path class="e e-clean e-draw" style="--i:2" pathLength="1" d="M200 394 V484" marker-end="url(#ar-clean)"/>
+      <path class="e e-plan" style="--i:2" d="M356 360 H364 V670 H358" marker-end="url(#ar-plan)"/>
+      <g class="z z-violet" style="--i:2"><rect class="wash" x="10" y="770" width="360" height="290" rx="16"/>
+        <g class="ztag"><rect x="20" y="780" width="131.6" height="22" rx="4"/><text x="28" y="795.5">Decide and review</text></g></g>
+      <g class="n n-plan" style="--i:3" tabindex="0" role="img" aria-label="Evaluation. Evaluation framework assigned to Mohamed Amine El-Bakkouri: threshold from an alert budget on legitimate validation sessions, then precision, recall, F1 and alerts per 100 legitimate sessions. Not built yet." data-tip="Evaluation framework assigned to Mohamed Amine El-Bakkouri: threshold from an alert budget on legitimate validation sessions, then precision, recall, F1 and alerts per 100 legitimate sessions. Not built yet.">
+        <rect x="44" y="806" width="312" height="120" rx="10"/>
+        <use href="#dgi-board" x="54" y="844" width="44" height="44"/>
+        <text class="nt" x="108" y="833">Evaluation</text><text class="ns" x="108" y="853">M. Amine El-Bakkouri</text><text class="ns" x="108" y="870">alert-budget threshold</text><text class="ns" x="108" y="887">precision, recall, F1</text><text class="ns" x="108" y="904">to build</text></g>
+      <g class="n n-plan" style="--i:3" tabindex="0" role="img" aria-label="Analyst review. The target design ends with an analyst who looks at the alerts and at the features that stand out. Not built yet." data-tip="The target design ends with an analyst who looks at the alerts and at the features that stand out. Not built yet.">
+        <rect x="44" y="946" width="312" height="100" rx="10"/>
+        <use href="#dgi-desk" x="54" y="974" width="44" height="44"/>
+        <text class="nt" x="108" y="973">Analyst review</text><text class="ns" x="108" y="993">alerts and the features</text><text class="ns" x="108" y="1010">that stand out</text><text class="ns" x="108" y="1027">to build</text></g>
+      <path class="e e-plan" style="--i:3" d="M44 536 H26 V866 H42" marker-end="url(#ar-plan)"/>
+      <path class="e e-plan" style="--i:3" d="M200 730 V804" marker-end="url(#ar-plan)"/>
+      <path class="e e-plan" style="--i:3" d="M200 926 V944" marker-end="url(#ar-plan)"/>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="The central question. The central question of the project: how much do application logs add over login logs alone?" data-tip="The central question of the project: how much do application logs add over login logs alone?">
+        <rect x="44" y="1090" width="312" height="90" rx="10"/>
+        <use href="#dgi-map" x="54" y="1113" width="44" height="44"/>
+        <text class="nt" x="108" y="1117">The central question</text><text class="ns" x="108" y="1137">How much do application logs</text><text class="ns" x="108" y="1154">add over login logs alone?</text></g>
+</g>
+          </svg>
+              <p class="dg-tip" aria-hidden="true" hidden></p>
+            </div>
+            <figcaption>
+              <span class="dg-legend"><span class="lg"><i class="lg-clean"></i>built</span><span class="lg"><i class="lg-plan"></i>still to build</span></span>
+              <span class="dg-note">Point at or tap a part of the map to read what it does.</span>
+            </figcaption>
+          </figure>
           <ul>
             <li>Runs on synthetic data from an invented 80-user consulting firm, so it tests the pipeline and cannot prove detection quality.</li>
             <li>Each session becomes one row of nine features; the data is split into training, validation and test sets and scaled.</li>
@@ -876,11 +987,120 @@
             <li>Virtual router separating underlay (ISP reachability) from overlay (tunnel) routing; static and default routes force internal traffic through the encryption engine.</li>
             <li>LAN 1 <code>10.1.1.0/24</code> to LAN 2 <code>20.1.1.0/24</code> across the tunnel.</li>
           </ul>
-          <figure class="topo">
-            <a href="assets/topologies/paloalto-site-to-site-vpn.png" target="_blank" rel="noopener">
-              <img src="assets/topologies/paloalto-site-to-site-vpn.png" loading="lazy" width="714" height="272" alt="EVE-NG topology: LAN 1 (10.1.1.0/24) and LAN 2 (20.1.1.0/24), each behind a router and a Palo Alto VM-Series firewall, connected through a Cisco 7206VXR ISP core router by a site-to-site IPsec VPN; each firewall also has a management access link.">
-            </a>
-            <figcaption>EVE-NG topology of the two sites and the IPsec tunnel. Open the image to see it full size.</figcaption>
+          <figure class="dg" id="paloalto-dg">
+            <div class="dg-frame">
+          <svg class="dg-wide" viewBox="0 30 1000 490" role="group" aria-labelledby="pasw-t pasw-d">
+            <title id="pasw-t">Multi-site Palo Alto firewalls with a route-based IPsec VPN</title>
+            <desc id="pasw-d">Two sites, each with a LAN behind a Palo Alto VM-Series firewall, are joined through a simulated ISP backbone built around a Cisco 7206VXR router. The firewalls build a route-based IPsec tunnel (IKEv2, AES-256, SHA-256) between their tunnel interfaces, so LAN 1 (10.1.1.0/24) and LAN 2 (20.1.1.0/24) reach each other inside the tunnel. Below, three controls apply to the firewalls: zone-based security with Trust, Untrust and VPN zones, a virtual router that separates underlay from overlay routing, and management profiles that limit HTTPS, SSH and Ping to specific interfaces.</desc>
+            <g class="paper-ink">
+      <g class="z z-green" style="--i:0"><rect class="wash" x="15" y="100" width="345" height="190" rx="16"/>
+        <g class="ztag"><rect x="25" y="110" width="56.8" height="22" rx="4"/><text x="33" y="125.5">Site 1</text></g></g>
+      <g class="z z-cool" style="--i:0"><rect class="wash" x="385" y="100" width="230" height="190" rx="16"/>
+        <g class="ztag"><rect x="395" y="110" width="97.6" height="22" rx="4"/><text x="403" y="125.5">ISP backbone</text></g></g>
+      <g class="z z-green" style="--i:0"><rect class="wash" x="640" y="100" width="345" height="190" rx="16"/>
+        <g class="ztag"><rect x="650" y="110" width="56.8" height="22" rx="4"/><text x="658" y="125.5">Site 2</text></g></g>
+      <g class="z z-violet" style="--i:1"><rect class="wash" x="15" y="330" width="970" height="180" rx="16"/>
+        <g class="ztag"><rect x="25" y="340" width="138.4" height="22" rx="4"/><text x="33" y="355.5">Policy and routing</text></g></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="LAN 1. LAN 1, 10.1.1.0/24, the trusted network of site 1." data-tip="LAN 1, 10.1.1.0/24, the trusted network of site 1.">
+        <rect x="28" y="140" width="150" height="130" rx="10"/>
+        <use href="#dgi-house" x="38" y="183" width="44" height="44"/>
+        <text class="nt" x="92" y="167">LAN 1</text><text class="ns" x="92" y="187">10.1.1.0/24</text><text class="ns" x="92" y="204">Trust zone</text></g>
+      <g class="n n-fw" style="--i:1" tabindex="0" role="img" aria-label="NGFW 1. Palo Alto VM-Series firewall of site 1. Its tunnel interface tunnel.1 sits in the VPN zone and carries the IPsec tunnel." data-tip="Palo Alto VM-Series firewall of site 1. Its tunnel interface tunnel.1 sits in the VPN zone and carries the IPsec tunnel.">
+        <rect x="206" y="140" width="140" height="130" rx="10"/>
+        <use href="#dgi-castle" x="216" y="183" width="44" height="44"/>
+        <text class="nt" x="270" y="167">NGFW 1</text><text class="ns" x="270" y="187">Palo Alto</text><text class="ns" x="270" y="204">VM-Series</text><text class="ns" x="270" y="221">tunnel.1</text><text class="ns" x="270" y="238">zone VPN</text></g>
+      <g class="n n-" style="--i:2" tabindex="0" role="img" aria-label="ISP core. A Cisco 7206VXR router playing the public ISP backbone. It only knows how to reach the firewalls’ outside addresses; it never sees the traffic inside the tunnel." data-tip="A Cisco 7206VXR router playing the public ISP backbone. It only knows how to reach the firewalls’ outside addresses; it never sees the traffic inside the tunnel.">
+        <rect x="405" y="140" width="190" height="130" rx="10"/>
+        <use href="#dgi-cloud" x="415" y="183" width="44" height="44"/>
+        <text class="nt" x="469" y="167">ISP core</text><text class="ns" x="469" y="187">Cisco 7206VXR</text><text class="ns" x="469" y="204">simulated public</text><text class="ns" x="469" y="221">backbone</text></g>
+      <g class="n n-fw" style="--i:1" tabindex="0" role="img" aria-label="NGFW 2. Palo Alto VM-Series firewall of site 2, the other end of the IPsec tunnel." data-tip="Palo Alto VM-Series firewall of site 2, the other end of the IPsec tunnel.">
+        <rect x="654" y="140" width="140" height="130" rx="10"/>
+        <use href="#dgi-castle" x="664" y="183" width="44" height="44"/>
+        <text class="nt" x="718" y="167">NGFW 2</text><text class="ns" x="718" y="187">Palo Alto</text><text class="ns" x="718" y="204">VM-Series</text><text class="ns" x="718" y="221">tunnel.1</text><text class="ns" x="718" y="238">zone VPN</text></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="LAN 2. LAN 2, 20.1.1.0/24, the trusted network of site 2." data-tip="LAN 2, 20.1.1.0/24, the trusted network of site 2.">
+        <rect x="822" y="140" width="150" height="130" rx="10"/>
+        <use href="#dgi-house" x="832" y="183" width="44" height="44"/>
+        <text class="nt" x="886" y="167">LAN 2</text><text class="ns" x="886" y="187">20.1.1.0/24</text><text class="ns" x="886" y="204">Trust zone</text></g>
+      <path class="e e-clean e-draw" style="--i:2" pathLength="1" d="M178 190 H204" marker-end="url(#ar-clean)"/>
+      <path class="e e-thin" style="--i:2" d="M346 215 H403" marker-end="url(#ar-thin)"/>
+      <path class="e e-thin" style="--i:2" d="M595 215 H652" marker-end="url(#ar-thin)"/>
+      <path class="e e-clean e-draw" style="--i:2" pathLength="1" d="M794 190 H820" marker-end="url(#ar-clean)"/>
+      <path class="e e-clean e-draw" style="--i:3" pathLength="1" d="M276 140 V68 H724 V138" marker-start="url(#ar-clean)" marker-end="url(#ar-clean)"/>
+      <g class="et et-clean" style="--i:3"><rect x="414.4" y="49.5" width="171.1" height="37" rx="4"/><text x="500" y="65.5" text-anchor="middle">IPsec tunnel (tunnel.1)</text><text x="500" y="80.5" text-anchor="middle">IKEv2, AES-256, SHA-256</text></g>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="Zone-based security. Trust, Untrust and VPN zones with least-privilege permit rules for traffic between the sites." data-tip="Trust, Untrust and VPN zones with least-privilege permit rules for traffic between the sites.">
+        <rect x="30" y="372" width="300" height="120" rx="10"/>
+        <use href="#dgi-gate" x="40" y="410" width="44" height="44"/>
+        <text class="nt" x="94" y="399">Zone-based security</text><text class="ns" x="94" y="419">Trust, Untrust and VPN zones</text><text class="ns" x="94" y="436">least-privilege permit rules</text><text class="ns" x="94" y="453">for cross-site traffic</text></g>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="Virtual router. The virtual router keeps underlay routing (reaching the other site over the ISP) apart from overlay routing (the tunnel). Static and default routes push internal traffic into the encryption engine." data-tip="The virtual router keeps underlay routing (reaching the other site over the ISP) apart from overlay routing (the tunnel). Static and default routes push internal traffic into the encryption engine.">
+        <rect x="350" y="372" width="300" height="120" rx="10"/>
+        <use href="#dgi-map" x="360" y="410" width="44" height="44"/>
+        <text class="nt" x="414" y="399">Virtual router</text><text class="ns" x="414" y="419">underlay: ISP reachability</text><text class="ns" x="414" y="436">overlay: the IPsec tunnel</text><text class="ns" x="414" y="453">static and default routes force</text><text class="ns" x="414" y="470">traffic into the tunnel</text></g>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="Management profiles. Interface management profiles allow HTTPS, SSH and Ping only on specific interfaces, which protects the control plane." data-tip="Interface management profiles allow HTTPS, SSH and Ping only on specific interfaces, which protects the control plane.">
+        <rect x="670" y="372" width="300" height="120" rx="10"/>
+        <use href="#dgi-lever" x="680" y="410" width="44" height="44"/>
+        <text class="nt" x="734" y="399">Management profiles</text><text class="ns" x="734" y="419">HTTPS, SSH and Ping allowed</text><text class="ns" x="734" y="436">only on specific interfaces</text><text class="ns" x="734" y="453">protects the control plane</text></g>
+      <path class="e e-thin" style="--i:4" d="M276 372 V272" marker-end="url(#ar-thin)"/>
+      <path class="e e-thin" style="--i:4" d="M724 372 V272" marker-end="url(#ar-thin)"/>
+</g>
+          </svg>
+          <svg class="dg-tall" viewBox="0 0 400 1100" role="group" aria-labelledby="past-t past-d">
+            <title id="past-t">Multi-site Palo Alto firewalls with a route-based IPsec VPN</title>
+            <desc id="past-d">Two sites, each with a LAN behind a Palo Alto VM-Series firewall, are joined through a simulated ISP backbone built around a Cisco 7206VXR router. The firewalls build a route-based IPsec tunnel (IKEv2, AES-256, SHA-256) between their tunnel interfaces, so LAN 1 (10.1.1.0/24) and LAN 2 (20.1.1.0/24) reach each other inside the tunnel. Below, three controls apply to the firewalls: zone-based security with Trust, Untrust and VPN zones, a virtual router that separates underlay from overlay routing, and management profiles that limit HTTPS, SSH and Ping to specific interfaces.</desc>
+            <g class="paper-ink">
+      <g class="z z-green" style="--i:0"><rect class="wash" x="10" y="10" width="360" height="232" rx="16"/>
+        <g class="ztag"><rect x="20" y="20" width="56.8" height="22" rx="4"/><text x="28" y="35.5">Site 1</text></g></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="LAN 1. LAN 1, 10.1.1.0/24, the trusted network of site 1." data-tip="LAN 1, 10.1.1.0/24, the trusted network of site 1.">
+        <rect x="44" y="44" width="312" height="80" rx="10"/>
+        <use href="#dgi-house" x="54" y="62" width="44" height="44"/>
+        <text class="nt" x="108" y="71">LAN 1</text><text class="ns" x="108" y="91">10.1.1.0/24, Trust zone</text></g>
+      <g class="n n-fw" style="--i:1" tabindex="0" role="img" aria-label="NGFW 1. Palo Alto VM-Series firewall of site 1. Its tunnel interface tunnel.1 sits in the VPN zone and carries the IPsec tunnel." data-tip="Palo Alto VM-Series firewall of site 1. Its tunnel interface tunnel.1 sits in the VPN zone and carries the IPsec tunnel.">
+        <rect x="44" y="150" width="312" height="80" rx="10"/>
+        <use href="#dgi-castle" x="54" y="168" width="44" height="44"/>
+        <text class="nt" x="108" y="177">NGFW 1</text><text class="ns" x="108" y="197">Palo Alto VM-Series</text><text class="ns" x="108" y="214">tunnel.1 in zone VPN</text></g>
+      <g class="z z-cool" style="--i:0"><rect class="wash" x="10" y="262" width="360" height="110" rx="16"/>
+        <g class="ztag"><rect x="20" y="272" width="97.6" height="22" rx="4"/><text x="28" y="287.5">ISP backbone</text></g></g>
+      <g class="n n-" style="--i:2" tabindex="0" role="img" aria-label="ISP core. A Cisco 7206VXR router playing the public ISP backbone. It only knows how to reach the firewalls’ outside addresses; it never sees the traffic inside the tunnel." data-tip="A Cisco 7206VXR router playing the public ISP backbone. It only knows how to reach the firewalls’ outside addresses; it never sees the traffic inside the tunnel.">
+        <rect x="44" y="306" width="312" height="60" rx="10"/>
+        <use href="#dgi-cloud" x="54" y="314" width="44" height="44"/>
+        <text class="nt" x="108" y="333">ISP core</text><text class="ns" x="108" y="353">Cisco 7206VXR (simulated)</text></g>
+      <g class="z z-green" style="--i:0"><rect class="wash" x="10" y="392" width="360" height="256" rx="16"/>
+        <g class="ztag"><rect x="20" y="402" width="56.8" height="22" rx="4"/><text x="28" y="417.5">Site 2</text></g></g>
+      <g class="n n-fw" style="--i:1" tabindex="0" role="img" aria-label="NGFW 2. Palo Alto VM-Series firewall of site 2, the other end of the IPsec tunnel." data-tip="Palo Alto VM-Series firewall of site 2, the other end of the IPsec tunnel.">
+        <rect x="44" y="430" width="312" height="80" rx="10"/>
+        <use href="#dgi-castle" x="54" y="448" width="44" height="44"/>
+        <text class="nt" x="108" y="457">NGFW 2</text><text class="ns" x="108" y="477">Palo Alto VM-Series</text><text class="ns" x="108" y="494">tunnel.1 in zone VPN</text></g>
+      <g class="n n-" style="--i:1" tabindex="0" role="img" aria-label="LAN 2. LAN 2, 20.1.1.0/24, the trusted network of site 2." data-tip="LAN 2, 20.1.1.0/24, the trusted network of site 2.">
+        <rect x="44" y="548" width="312" height="80" rx="10"/>
+        <use href="#dgi-house" x="54" y="566" width="44" height="44"/>
+        <text class="nt" x="108" y="575">LAN 2</text><text class="ns" x="108" y="595">20.1.1.0/24, Trust zone</text></g>
+      <path class="e e-clean e-draw" style="--i:2" pathLength="1" d="M200 124 V148" marker-end="url(#ar-clean)"/>
+      <path class="e e-thin" style="--i:2" d="M200 230 V304" marker-end="url(#ar-thin)"/>
+      <path class="e e-thin" style="--i:2" d="M200 366 V428" marker-end="url(#ar-thin)"/>
+      <path class="e e-clean e-draw" style="--i:2" pathLength="1" d="M200 510 V546" marker-end="url(#ar-clean)"/>
+      <path class="e e-clean e-draw" style="--i:3" pathLength="1" d="M356 190 H386 V470 H358" marker-start="url(#ar-clean)" marker-end="url(#ar-clean)"/>
+      <g class="et et-clean" style="--i:3"><rect x="357.4" y="311.5" width="57.2" height="37" rx="4"/><text x="386" y="327.5" text-anchor="middle">IPsec</text><text x="386" y="342.5" text-anchor="middle">tunnel</text></g>
+      <g class="z z-violet" style="--i:1"><rect class="wash" x="10" y="668" width="360" height="420" rx="16"/>
+        <g class="ztag"><rect x="20" y="678" width="138.4" height="22" rx="4"/><text x="28" y="693.5">Policy and routing</text></g></g>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="Zone-based security. Trust, Untrust and VPN zones with least-privilege permit rules for traffic between the sites." data-tip="Trust, Untrust and VPN zones with least-privilege permit rules for traffic between the sites.">
+        <rect x="44" y="704" width="312" height="100" rx="10"/>
+        <use href="#dgi-gate" x="54" y="732" width="44" height="44"/>
+        <text class="nt" x="108" y="731">Zone-based security</text><text class="ns" x="108" y="751">Trust, Untrust and VPN zones</text><text class="ns" x="108" y="768">least-privilege permit rules</text><text class="ns" x="108" y="785">for cross-site traffic</text></g>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="Virtual router. The virtual router keeps underlay routing (reaching the other site over the ISP) apart from overlay routing (the tunnel). Static and default routes push internal traffic into the encryption engine." data-tip="The virtual router keeps underlay routing (reaching the other site over the ISP) apart from overlay routing (the tunnel). Static and default routes push internal traffic into the encryption engine.">
+        <rect x="44" y="826" width="312" height="120" rx="10"/>
+        <use href="#dgi-map" x="54" y="864" width="44" height="44"/>
+        <text class="nt" x="108" y="853">Virtual router</text><text class="ns" x="108" y="873">underlay: ISP reachability</text><text class="ns" x="108" y="890">overlay: the IPsec tunnel</text><text class="ns" x="108" y="907">static and default routes force</text><text class="ns" x="108" y="924">traffic into the tunnel</text></g>
+      <g class="n n-" style="--i:4" tabindex="0" role="img" aria-label="Management profiles. Interface management profiles allow HTTPS, SSH and Ping only on specific interfaces, which protects the control plane." data-tip="Interface management profiles allow HTTPS, SSH and Ping only on specific interfaces, which protects the control plane.">
+        <rect x="44" y="968" width="312" height="100" rx="10"/>
+        <use href="#dgi-lever" x="54" y="996" width="44" height="44"/>
+        <text class="nt" x="108" y="995">Management profiles</text><text class="ns" x="108" y="1015">HTTPS, SSH and Ping allowed</text><text class="ns" x="108" y="1032">only on specific interfaces</text><text class="ns" x="108" y="1049">protects the control plane</text></g>
+</g>
+          </svg>
+              <p class="dg-tip" aria-hidden="true" hidden></p>
+            </div>
+            <figcaption>
+              <span class="dg-legend"><span class="lg"><i class="lg-clean"></i>protected traffic</span><span class="lg"><i class="lg-thin"></i>underlay routing and control</span></span>
+              <span class="dg-note">Point at or tap a part of the map to read what it does.</span>
+            </figcaption>
           </figure>
           
           <ul class="tags" aria-label="Tools"><li class="tag">Palo Alto NGFW</li><li class="tag">IPsec/IKEv2</li><li class="tag"><abbr>EVE-NG</abbr></li><li class="tag">Zero Trust zones</li></ul>
