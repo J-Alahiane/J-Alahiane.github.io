@@ -644,7 +644,7 @@
     });
   }
 
-  /* ---------- Stacked intro (Home, once per session; the head script set intro-on) ----------
+  /* ---------- Stacked intro (Home, every visit; the head script set intro-on) ----------
      Four big lines rise from behind their masks, hold, lift away, and the hero settles in.
      Under 2.5 s in all. */
   var playIntro = function () {

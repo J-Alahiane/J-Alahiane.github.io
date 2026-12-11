@@ -27,16 +27,11 @@
     try { if (localStorage.getItem('jma-calm') === '1') d.classList.add('calm'); } catch (e) { /* not remembered */ }
     // Theme: the visitor's saved choice, else the system setting (night version of the countryside).
     try { var th = localStorage.getItem('jma-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.setAttribute('data-theme', th); } catch (e) { d.setAttribute('data-theme', 'light'); }
-    // Home: the stacked-text intro plays once per session.
+    // Home: the stacked-text intro plays on every visit to Home.
     // intro-on hides the hero copy until js/site.js has played it; the timer is a safety net.
     if ((location.pathname.split('/').pop() === '' || location.pathname.split('/').pop() === 'index.html') && d.classList.contains('motion')) {
-      try {
-        if (!sessionStorage.getItem('jma-intro')) {
-          sessionStorage.setItem('jma-intro', '1');
-          d.classList.add('intro-on');
-          setTimeout(function () { d.classList.remove('intro-on'); }, 5000);
-        }
-      } catch (e) { /* storage blocked: no intro */ }
+      d.classList.add('intro-on');
+      setTimeout(function () { d.classList.remove('intro-on'); }, 5000);
     }
     // Page turns: forward in book order (Home, Projects, About) turns the page forward, back turns it back.
     var ORDER = ['index', 'projects', 'about'];
