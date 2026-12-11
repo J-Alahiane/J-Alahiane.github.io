@@ -166,7 +166,7 @@
 <section class="page-head" aria-labelledby="page-h">
   <div class="container">
     <h1 id="page-h">Projects</h1>
-    <p class="lead">Ten projects across SOC, GRC, network, ICS/OT and cloud security. The first three include a map of how the lab fits together.</p>
+    <p class="lead">Eleven projects across SOC, GRC, network, ICS/OT and cloud security. The first three include a map of how the lab fits together.</p>
   </div>
 
   <div class="hills hills-page" aria-hidden="true">
@@ -204,8 +204,8 @@
     <div class="sec-head work-head">
       <h2 id="work-h" class="visually-hidden">All projects</h2>
       <div class="filters" role="group" aria-label="Filter projects by domain">
-        <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="n">10</span></button>
-        <button type="button" class="filter" data-filter="soc" aria-pressed="false" style="--dc:var(--d-soc)">SOC <span class="n">3</span></button>
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="n">11</span></button>
+        <button type="button" class="filter" data-filter="soc" aria-pressed="false" style="--dc:var(--d-soc)">SOC <span class="n">4</span></button>
         <button type="button" class="filter" data-filter="grc" aria-pressed="false" style="--dc:var(--d-grc)">GRC <span class="n">2</span></button>
         <button type="button" class="filter" data-filter="net" aria-pressed="false" style="--dc:var(--d-net)">Network <span class="n">2</span></button>
         <button type="button" class="filter" data-filter="ot" aria-pressed="false" style="--dc:var(--d-ot)">ICS/OT <span class="n">1</span></button>
@@ -271,6 +271,18 @@
           <ul class="tags"><li class="tag">n8n</li><li class="tag">Splunk SOAR</li><li class="tag">TheHive</li></ul>
           <div class="card-actions">
             <a class="btn btn-secondary btn-sm open" href="#cti" aria-haspopup="dialog">Open project<span class="visually-hidden">: Cyber Threat Intelligence and Security Automation</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-domain="soc" style="--dc:var(--d-soc)" aria-labelledby="c-sso-h" data-reveal>
+        <figure class="card-art"><img src="images/project-sso.svg" width="1200" height="751" loading="lazy" alt="Painted illustration of a stone gatehouse with a lantern on a hillside road, where a footpath leaves the main road into the fields, representing unusual behaviour after a valid login"></figure>
+        <div class="card-body">
+          <h3 id="c-sso-h">SSO Anomaly Detection: Unusual Access After a Valid Login</h3>
+          <p class="out">Machine learning on identity and application logs, built with three classmates. In progress.</p>
+          <ul class="tags"><li class="tag">Python</li><li class="tag">Isolation Forest</li><li class="tag">Autoencoder</li></ul>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-sm open" href="#sso" aria-haspopup="dialog">Open project<span class="visually-hidden">: SSO Anomaly Detection</span></a>
           </div>
         </div>
       </article>
@@ -783,6 +795,30 @@
           </ul>
           
           <ul class="tags" aria-label="Tools"><li class="tag">n8n</li><li class="tag">Splunk SOAR</li><li class="tag">TheHive</li><li class="tag">Cortex</li></ul>
+        </div>
+      </article>
+
+      <article class="pd" id="sso" aria-labelledby="sso-h" style="--dc:var(--d-soc)">
+        <header class="pd-head">
+          <h2 id="sso-h">SSO Anomaly Detection: Unusual Access After a Valid Login</h2>
+          <p class="pd-meta">Team mini-project on unsupervised learning (Pr. A. Chhaybi), ENSA Kénitra, academic year 2026 to 2027. In progress.</p>
+        </header>
+        <div class="pd-body">
+          <p class="sum">A single sign-on login can be perfectly valid and still be followed by behaviour that is not normal for that user. The project turns identity-provider events and application logs into one behavioural profile per session, to be scored by an Isolation Forest and an autoencoder.</p>
+          <ul>
+            <li>Runs on synthetic data from an invented 80-user consulting firm, so it tests the pipeline and cannot prove detection quality.</li>
+            <li>Each session becomes one row of nine features; the data is split into training, validation and test sets and scaled.</li>
+            <li>The central question: how much do application logs add over login logs alone?</li>
+            <li>Status: the data part is built and tested and the Isolation Forest code is merged. The autoencoder, the evaluation and the Keycloak lab are still to come, and there are no detection results yet.</li>
+          </ul>
+          <p><strong>Team</strong></p>
+          <ul>
+            <li>ALAHIANE Jihad Mohamed: data generation, features, split and documentation.</li>
+            <li>ALMA Omaima: Isolation Forest detector.</li>
+            <li>GAAMOUSSI Fatimazohra: autoencoder detector.</li>
+            <li>EL-BAKKOURI Mohamed Amine: evaluation framework.</li>
+          </ul>
+          <ul class="tags" aria-label="Tools"><li class="tag">Python</li><li class="tag">pandas</li><li class="tag">scikit-learn</li><li class="tag">Isolation Forest</li><li class="tag">Autoencoder</li></ul>
         </div>
       </article>
 
