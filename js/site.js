@@ -411,9 +411,22 @@
     syncTheme();
     themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('jma-theme', next); } catch (e) { /* not remembered */ }
-      syncTheme();
+      var apply = function () {
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('jma-theme', next); } catch (e) { /* not remembered */ }
+        syncTheme();
+      };
+      // the new theme spreads in a circle from the button; without View Transitions or with reduced motion it just switches
+      if (!document.startViewTransition || !motion) { apply(); return; }
+      var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.classList.add('theme-anim');
+      var vt = document.startViewTransition(apply);
+      vt.ready.then(function () {
+        root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(function () { /* skipped: the theme is already applied */ });
+      vt.finished.finally(function () { root.classList.remove('theme-anim'); });
     });
   }
 
@@ -633,7 +646,7 @@
 
   /* ---------- Stacked intro (Home, once per session; the head script set intro-on) ----------
      Four big lines rise from behind their masks, hold, lift away, and the hero settles in.
-     It starts when the book cover is past halfway (or at once without a cover): under 2.5 s in all. */
+     Under 2.5 s in all. */
   var playIntro = function () {
     if (!root.classList.contains('intro-on')) return;
     root.classList.add('intro-play');
@@ -721,8 +734,7 @@
   /* ---------- Living landscape (GSAP + ScrollTrigger, loaded deferred before this file) ----------
      Sky: morning → golden hour → dusk across the page (opacity crossfade, also under reduced motion).
      Hills, clouds and the sun move in depth while you scroll (scrubbed, never pinned or smoothed).
-     Fireflies glow only while the footer is on screen. Leaves get a short gust while scrolling.
-     Starts once the book cover has opened, so the cover never animates over a moving page. */
+     Fireflies glow only while the footer is on screen. Leaves get a short gust while scrolling. */
   var ff = $('.site-foot');
   if (ff && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { ff.classList.toggle('ff-on', en[0].isIntersecting && motion); }, { rootMargin: '120px 0px 0px 0px' }).observe(ff);
@@ -841,13 +853,8 @@
     // lazy images already reserve their space (width/height), so they don't need a refresh each
   };
 
-  // wait for the book cover (Home, first visit) to open before starting
-  var coverUp = function () { return root.classList.contains('cover-on') || root.classList.contains('cover-wait'); };
-  if (!coverUp()) { playIntro(); startLandscape(); }
-  else {
-    var mo = new MutationObserver(function () { if (!coverUp()) { mo.disconnect(); playIntro(); startLandscape(); } });
-    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-  }
+  playIntro();
+  startLandscape();
 
   onScroll();
 })();

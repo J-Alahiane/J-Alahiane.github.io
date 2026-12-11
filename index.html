@@ -27,7 +27,7 @@
     try { if (localStorage.getItem('jma-calm') === '1') d.classList.add('calm'); } catch (e) { /* not remembered */ }
     // Theme: the visitor's saved choice, else the system setting (night version of the countryside).
     try { var th = localStorage.getItem('jma-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.setAttribute('data-theme', th); } catch (e) { d.setAttribute('data-theme', 'light'); }
-    // Home: the stacked-text intro plays once per session (after the cover, if the cover shows).
+    // Home: the stacked-text intro plays once per session.
     // intro-on hides the hero copy until js/site.js has played it; the timer is a safety net.
     if ((location.pathname.split('/').pop() === '' || location.pathname.split('/').pop() === 'index.html') && d.classList.contains('motion')) {
       try {
@@ -37,19 +37,6 @@
           setTimeout(function () { d.classList.remove('intro-on'); }, 5000);
         }
       } catch (e) { /* storage blocked: no intro */ }
-    }
-    // Home: decide now whether the book cover shows (once per session, never with reduced motion).
-    // cover-wait paints a plain cover-coloured screen until js/cover.js builds the real cover;
-    // if that script never runs, the safety timer below shows the page anyway.
-    var last = location.pathname.split('/').pop();
-    if ((last === '' || last === 'index.html') && d.classList.contains('motion')) {
-      try {
-        if (!sessionStorage.getItem('jma-cover')) {
-          sessionStorage.setItem('jma-cover', '1');
-          d.classList.add('cover-wait', 'cover-on');
-          setTimeout(function () { d.classList.remove('cover-wait', 'cover-on'); }, 6000);   // the forest door takes about 2.5 s
-        }
-      } catch (e) { /* storage blocked: no cover */ }
     }
     // Page turns: forward in book order (Home, Projects, About) turns the page forward, back turns it back.
     var ORDER = ['index', 'projects', 'about'];
@@ -73,7 +60,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
 <script src="js/site.js" defer></script>
-<script src="js/cover.js" defer></script>
 </head>
 <body>
 
